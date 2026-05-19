@@ -1,0 +1,6 @@
+FROM prom/prometheus:latest
+
+# Copia a nossa configuração cloud, substituindo a padrão do container
+COPY prometheus-cloud.yml /etc/prometheus/prometheus.yml
+
+EXPOSE 9090

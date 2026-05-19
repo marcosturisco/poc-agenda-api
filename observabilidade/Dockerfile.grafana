@@ -1,0 +1,10 @@
+FROM grafana/grafana:latest
+
+# Copia as fontes de dados (Prometheus)
+COPY grafana-datasources.yml /etc/grafana/provisioning/datasources/datasources.yaml
+
+# Copia as configurações de provisionamento do dashboard
+COPY grafana-provisioning.yml /etc/grafana/provisioning/dashboards/dashboards.yaml
+
+# Copia o ficheiro JSON do dashboard em si
+COPY bia-dashboard.json /var/lib/grafana/dashboards/bia-dashboard.json

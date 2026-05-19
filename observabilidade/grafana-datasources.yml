@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus-BIA
+    type: prometheus
+    access: proxy
+    # Como o Grafana e o Prometheus estão na mesma rede do Docker (poc-network),
+    # eles comunicam-se diretamente pelo nome do serviço:
+    url: http://prometheus.bia.internal:9090
+    isDefault: true
+    editable: false

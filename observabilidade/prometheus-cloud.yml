@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # Job para a API Principal (Usando SRV Service Discovery)
+  - job_name: 'poc-agenda-api'
+    metrics_path: '/actuator/prometheus'
+    dns_sd_configs:
+      - names: ['api.bia.internal']
+        type: 'SRV'
+
+  # Job para o Dashboard BIA (Usando SRV Service Discovery)
+  - job_name: 'poc-agenda-dashboard'
+    metrics_path: '/actuator/prometheus'
+    dns_sd_configs:
+      - names: ['dashboard.bia.internal']
+        type: 'SRV'

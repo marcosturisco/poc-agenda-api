@@ -89,6 +89,12 @@ services:
       - "host.docker.internal:host-gateway"
     networks:
       - poc-network
+    volumes:
+      # Ensina o Grafana local a ler as configurações de provisionamento
+      - ./observabilidade/grafana-provisioning.yml:/etc/grafana/provisioning/dashboards/dashboards.yaml
+      # Injeta o arquivo JSON do painel diretamente na pasta de leitura do Grafana
+      - ./observabilidade/bia-dashboard.json:/var/lib/grafana/dashboards/bia-dashboard.json
+      - ./observabilidade/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yaml
 
 networks:
   poc-network:
