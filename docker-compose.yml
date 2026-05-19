@@ -83,7 +83,9 @@ services:
     ports:
       - "3000:3000"
     environment:
+      - PROMETHEUS_URL=http://prometheus:9090
       - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
     # O Grafana (na poc-network) precisa do host-gateway para ler o Prometheus (no host)
     extra_hosts:
       - "host.docker.internal:host-gateway"
