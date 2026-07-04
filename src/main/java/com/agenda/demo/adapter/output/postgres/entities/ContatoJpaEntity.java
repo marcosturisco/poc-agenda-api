@@ -30,7 +30,6 @@ public class ContatoJpaEntity implements Persistable<UUID> {
     public ContatoJpaEntity() {
     }
 
-    // Getters e Setters normais
     @Override
     public UUID getId() {
         return id;
@@ -65,8 +64,8 @@ public class ContatoJpaEntity implements Persistable<UUID> {
 
     // O Hibernate roda esse método automaticamente logo ANTES de salvar (PrePersist)
     // ou logo DEPOIS de carregar uma busca do banco (PostLoad)
-    @PrePersist
     @PostLoad
+    @PrePersist
     public void markNotNew() {
         this.isNewEntity = false;
     }
